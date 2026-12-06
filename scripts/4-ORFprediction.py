@@ -3,6 +3,8 @@
 # I changed the code from the practical for finding the longest ORF to look in all six reading frames
 # I use the bacterial genetic code (table 11) because the samples are bacteria
 # I start the ORF at the first start codon (ATG, GTG or TTG in table 11)
+# AI-assisted (Claude): table 11, GTG/TTG as start codons, starting the ORF at the first
+# start codon and the reverse-strand code were suggested by AI
 
 from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
@@ -20,7 +22,7 @@ for record in records:
     best_strand = None
     best_frame = None
 
-    # forward strand and reverse strand
+    # forward strand and reverse strand (AI-assisted)
     for strand, dna_seq in [("+", record.seq), ("-", record.seq.reverse_complement())]:
 
         # three reading frames on each strand
@@ -28,7 +30,7 @@ for record in records:
             frame_seq = dna_seq[frame:]
             # ignore incomplete codon at the end (as in the bonus solution)
             frame_seq = frame_seq[:int(len(frame_seq) / 3) * 3]
-            protein = frame_seq.translate(table=11)
+            protein = frame_seq.translate(table=11)   # AI-assisted: bacterial code
             fragments = str(protein).split("*")
 
             position = 0   # where each fragment starts (in amino acids)
@@ -47,7 +49,7 @@ for record in records:
             print(
                 f"strand {strand} frame {frame}: longest ORF = {len(longest)} aa")
 
-    # move to the first start codon in the longest ORF
+    # move to the first start codon in the longest ORF (AI-assisted)
     orf_dna = best_dna
     for i in range(0, len(best_dna), 3):
         if str(best_dna[i:i + 3]) in start_codons:
