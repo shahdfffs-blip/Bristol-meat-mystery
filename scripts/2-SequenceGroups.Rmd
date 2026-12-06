@@ -22,7 +22,6 @@ library(DECIPHER)     #for aligning sequences
 ##The sequences are different lengths, so I aligned them before calculating distances.
 ## adapted from: https://decipher.codes/index.html
 
-AI-assisted (Claude): aligning the sequences with DECIPHER was suggested by AI.
 
 ```{r}
 files <- list.files("../working_sequences", full.names = TRUE)
@@ -61,7 +60,7 @@ p1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Outlet)) +
        title = "PCoA coloured by outlet") +
   theme_classic()
 p1
-# AI-assisted (Claude): saving the figures with ggsave was suggested by AI
+# AI-assisted (Claude): with help from AI, I saved the figures with ggsave.
 ggsave("pcoa_by_outlet.png", p1)
 ```
 
@@ -136,7 +135,7 @@ table(pcoa_df$Outlet, pcoa_df$Group)
 
 For each group I chose the sequence with the smallest average distance to the other sequences in its group.
 
-AI-assisted (Claude): this way of choosing the representatives was suggested by AI.
+AI-assisted (Claude): I chose the representatives this way with help from AI.
 
 ```{r}
 dist_matrix <- as.matrix(jc_dist)
@@ -154,12 +153,4 @@ data.frame(Group = names(representatives),
            Length = width(seqs[representatives]))
 
 writeXStringSet(seqs[representatives], "representatives.fasta")
-```
-
-# Session info
-
-R and package versions used for this analysis.
-
-```{r}
-sessionInfo()
 ```
