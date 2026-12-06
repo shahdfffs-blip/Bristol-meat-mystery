@@ -3,7 +3,7 @@
 # Headers have no spaces or special characters (as in the Week 3 practical),
 # because they become the tip labels of the tree.
 # I wrote this script in plain Python without Biopython, because Windows blocked one of the Biopython files on my computer.
-# AI-assisted (Claude): the code for reading the FASTA files and cleaning the headers was written with help from AI.
+# AI-assisted (Claude): the code for reading the FASTA files and cleaning the headers was suggested by AI.
 
 def read_fasta(filename):
     # returns a dictionary: full header line -> sequence

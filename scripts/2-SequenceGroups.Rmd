@@ -60,7 +60,7 @@ p1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Outlet)) +
        title = "PCoA coloured by outlet") +
   theme_classic()
 p1
-# AI-assisted (Claude): with help from AI, I saved the figures with ggsave.
+#AI-assisted (Claude): saving the figures with ggsave was suggested by AI
 ggsave("pcoa_by_outlet.png", p1)
 ```
 
@@ -135,7 +135,7 @@ table(pcoa_df$Outlet, pcoa_df$Group)
 
 For each group I chose the sequence with the smallest average distance to the other sequences in its group.
 
-AI-assisted (Claude): I chose the representatives this way with help from AI.
+AI-assisted (Claude): this way choosing the representatives was suggested by AI.
 
 ```{r}
 dist_matrix <- as.matrix(jc_dist)

@@ -19,7 +19,7 @@ library(phangorn)     #for protein distances and bootstrap
 
 The trimmed alignment from Step 6 (MUSCLE + Gblocks on Phylogeny.fr).
 
-AI-assisted (Claude): with help from AI, I read the alignment with read.phyDat().
+AI-assisted (Claude): reading the alignment with `read.phyDat()` was suggested by AI.
 
 ```{r readData}
 aln <- read.phyDat("alignment_clean.aln",
@@ -30,7 +30,7 @@ aln
 # Neighbour-joining tree
 ## The protein substitution model (JTT) is used because the sequences are proteins
 
-AI-assisted (Claude): With help from AI, I chose `dist.ml()` with the JTT model.
+AI-assisted (Claude): using `dist.ml()` with the JTT model was suggested by AI.
 
 ```{r nj}
 dm <- dist.ml(aln, model = "JTT")
@@ -52,7 +52,7 @@ rooted_tree <- root(nj_tree, outgroup = OG, resolve.root = TRUE)
 100 bootstrap replicates: the alignment columns are resampled and a new NJ tree
 is made each time. The number on a node is how many of the 100 trees had that group.
 
-AI-assisted (Claude): with help from AI, I bootstrapped the NJ tree with bootstrap.phyDat() and prop.clades().
+AI-assisted (Claude): bootstrapping the NJ tree with `bootstrap.phyDat()` and `prop.clades()` was suggested by AI.
 
 ```{r bootstrap}
 set.seed(123)
@@ -64,7 +64,7 @@ support <- prop.clades(rooted_tree, bs, rooted = FALSE)
 
 Representative sequences are shown in red.
 
-AI-assisted (Claude): with help from AI, I coloured the representatives in red and replaced "_" with spaces in the names.
+AI-assisted (Claude): colouring the representatives in red and replacing "_" with spaces in the names were suggested by AI.
 
 ```{r plot, fig.width=9, fig.height=8}
 rooted_tree$tip.label <- gsub("_", " ", rooted_tree$tip.label)

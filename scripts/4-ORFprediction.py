@@ -4,7 +4,7 @@
 # I use the bacterial genetic code (table 11) because the samples are bacteria
 # I start the ORF at the first start codon (ATG, GTG or TTG in table 11)
 # AI-assisted (Claude): table 11, GTG/TTG as start codons, starting the ORF at the first
-# start codon and the reverse-strand code were added with help from AI
+# start codon and the reverse-strand code were suggested by AI
 
 from Bio import SeqIO
 from Bio.SeqRecord import SeqRecord
